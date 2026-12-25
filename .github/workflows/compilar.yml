@@ -1,0 +1,24 @@
+name: Compilar
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ITotalJustice/libhaze
+          ref: d60ba600c0d6aa23d4028f323372683abca179ab
+          path: libhaze
+      # El PC no recibe el numero de serie de la consola, solo el texto "ToolNx"
+      - run: |
+          sed -i 's/return g_serial_number.number;/return "ToolNx";/' libhaze/source/device_properties.cpp
+          grep -q 'return "ToolNx";' libhaze/source/device_properties.cpp
+      - run: dkp-pacman -S --needed --noconfirm switch-sdl2 switch-sdl2_ttf switch-pkg-config
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ToolNx
+          path: ToolNx.nro
