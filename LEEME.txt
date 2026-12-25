@@ -1,0 +1,74 @@
+ToolNx - beta 0.9.1 - by kraon
+(English below)
+
+Compilar: sube todo a GitHub y descarga "ToolNx" desde Actions > Artifacts.
+Instalar: copia ToolNx.nro a la carpeta /switch de la SD.
+Abrir: Homebrew Menu (manten R al abrir un juego) > ToolNx.
+
+Controles: cruceta o toque para elegir, "-" menu, "+" salir.
+Menu: arrastra una opcion para cambiarla de sitio (o manten X y usa la cruceta). Y: orden original.
+Version experimental. Probada en una Switch V1 (FW 23.5.0, AMS 1.12.2), una OLED y una Lite.
+
+
+Conectar al PC (menu > Conectar al PC)
+La microSD sale en el PC como un dispositivo, con un cable USB de datos. ToolNx solo hace de puente.
+- "Solo ver y copiar": desde el PC no se puede borrar ni cambiar nada. Es como empieza siempre.
+- "Ver, copiar y cambiar": lo que borres o cambies desde el PC se borra o cambia de verdad y no se puede deshacer.
+- Las carpetas Nintendo y emuMMC se pueden copiar, pero nunca cambiar: estan en uso con la consola encendida.
+- Espera a que termine la copia y pulsa A (desconectar) antes de quitar el cable.
+- "Copias cortadas" cuenta los archivos que no llegaron enteros. Borralos y copialos otra vez.
+- El PC no recibe el numero de serie de la consola: ToolNx envia el texto "ToolNx" en su lugar.
+
+Para testers
+1. Haz las pruebas que puedas (menu > Banco de pruebas).
+2. Menu > Informe > A. Se guarda en /switch/ToolNx/ como un archivo de texto.
+3. Leelo, rellena el final si puedes y envialo. No lleva numeros de serie, cuentas ni juegos.
+ToolNx no envia nada por su cuenta.
+
+De donde sale cada dato
+- Temperatura del SoC y de la placa: sensor de la consola.
+- Carga de la bateria: el porcentaje que usa la propia consola.
+- mAh, salud, corriente, voltaje y temperatura de la bateria: chip medidor de la bateria (MAX17050), el mismo que lee Hekate.
+  Salud = mAh con la bateria llena / mAh de fabrica. Los mAh los calcula el chip y pueden variar algo.
+- Cargador: lo que contesta el sistema de la consola.
+- Espacio: sistema de la consola. 1 GB = 1024 x 1024 x 1024 bytes.
+- Desgaste y reserva de la memoria interna: registro de la propia memoria (eMMC), de 10 en 10 %. En emuMMC tambien es el de la memoria real.
+- Modo de conexion y tamano de la microSD: sistema de la consola. El tope en MB/s es teorico, no una prueba.
+- Test de microSD: escribe un archivo temporal, lo lee, compara cada byte y lo borra. Solo comprueba esa parte.
+  Velocidad en MB/s de 1 000 000 de bytes, medida en ese momento.
+- Ventilador: nivel que indica la consola, no son rpm.
+- Sticks: la posicion que reciben los juegos, con la calibracion de la consola ya aplicada.
+- Mandos: bateria (5 niveles, del 0 al 4), carga y color, segun la consola. No da porcentaje ni desgaste.
+- Giroscopio: el movimiento que reciben los juegos, con las correcciones de la consola ya aplicadas.
+- Colores (bien, regular, mal): limites orientativos de ToolNx, no son de Nintendo.
+Si un dato no se puede leer o es imposible, ToolNx lo dice. Nunca pone uno aproximado en su lugar.
+
+
+----- ENGLISH -----
+ToolNx shows the state of your Switch: battery, temperatures, storage and sticks. It is free.
+Needs a Switch with Atmosphere. Tested so far on a Switch V1 (FW 23.5.0, AMS 1.12.2), an OLED and a Lite.
+Install: copy ToolNx.nro to the /switch folder of the microSD.
+Open: Homebrew Menu (hold R while starting a game) > ToolNx.
+Language and C/F: menu > Settings.
+Menu: drag an option to move it (or hold X and use the D-pad). Y: original order.
+
+Connect to PC (menu > Connect to PC)
+The microSD shows up on the PC as a device, over a USB data cable. ToolNx is only a bridge.
+- "Only view and copy": nothing can be deleted or changed from the PC. It always starts this way.
+- "View, copy and change": anything you delete or change from the PC is really deleted or changed, and cannot be undone.
+- The Nintendo and emuMMC folders can be copied but never changed: they are in use while the console is on.
+- Wait until the copy finishes and press A (disconnect) before you unplug the cable.
+- "Unfinished copies" counts files that did not arrive whole. Delete them and copy them again.
+- The PC does not get the console's serial number: ToolNx sends the text "ToolNx" instead.
+
+For testers
+1. Run as many tests as you can (menu > Test bench).
+2. Menu > Report > A. It is saved in /switch/ToolNx/ as a text file, in Spanish.
+3. Read it, fill in the end if you can, and send it. It has no serial numbers, accounts or games.
+ToolNx never sends anything by itself.
+If a value cannot be read or is impossible, ToolNx says so. It never shows a guess instead.
+
+
+Licencia / License
+GPLv2 (LICENSE). USB: libhaze (ITotalJustice), basada en / based on haze (Atmosphere-NX).
+https://github.com/ITotalJustice/libhaze
